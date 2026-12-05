@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Mansurbek Satarov",
+  "extensions": {
+    "colorMeta": {
+      "signal": { "role": "primary", "displayName": "Test Yellow", "canonical": "#f2c200", "tonalRamp": ["#3e340f", "#736012", "#af8f0d", "#f2c303", "#f5cf38", "#eed677", "#efe3b3", "#f9f6ec"] },
+      "impact": { "role": "tertiary", "displayName": "Impact Red", "canonical": "#d8382c", "tonalRamp": ["#361816", "#642521", "#962e27", "#cd3428", "#d75f56", "#dc8f89", "#e6bfbd", "#f7eeee"] },
+      "ink": { "role": "neutral", "displayName": "Ink Black", "canonical": "#141414", "tonalRamp": ["#262626", "#424242", "#5e5e5e", "#7a7a7a", "#969696", "#b2b2b2", "#d1d1d1", "#f2f2f2"] },
+      "ink-2": { "role": "neutral", "displayName": "Concrete Grey", "canonical": "#4a4a47", "tonalRamp": ["#272726", "#434341", "#60605d", "#7d7d78", "#989895", "#b4b4b1", "#d2d2d0", "#f2f2f2"] },
+      "ground": { "role": "neutral", "displayName": "Painted Concrete", "canonical": "#e9e7e1", "tonalRamp": ["#2a2823", "#4a463b", "#6b6552", "#8d8468", "#a59e88", "#bcb7a9", "#d6d3cd", "#f3f3f1"] },
+      "ground-2": { "role": "neutral", "displayName": "Bay Floor Grey", "canonical": "#e0ddd5", "tonalRamp": ["#2a2823", "#4a463b", "#6b6452", "#8c8368", "#a59d88", "#bbb7aa", "#d6d3cd", "#f3f3f1"] },
+      "calibration-white": { "role": "neutral", "displayName": "Calibration White", "canonical": "#f5f3ee", "tonalRamp": ["#2c2920", "#4f4836", "#736749", "#99885b", "#afa17e", "#c2b9a3", "#d9d4c9", "#f4f3f1"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name in the first viewport only." },
+      "headline": { "displayName": "Headline", "purpose": "One placard heading per section." },
+      "subhead": { "displayName": "Subhead", "purpose": "Second-level groups inside a section (Education, Recognition)." },
+      "title": { "displayName": "Placard Title", "purpose": "Research-area and rig placard names." },
+      "lead": { "displayName": "Lead", "purpose": "The sentence under each headline, Concrete Grey, 60-62ch." },
+      "body": { "displayName": "Body", "purpose": "Row notes and details, 56-62ch." },
+      "label": { "displayName": "Label", "purpose": "Form labels, dates, stack headings; tabular numerals." },
+      "osd": { "displayName": "OSD", "purpose": "Camera on-screen display only: T+ readout, captions in bay windows, scroll cue." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-spring-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "CSS transitions (button lift, scroll cue) approximating the spring law." },
+      { "name": "duration-state", "value": "200ms", "purpose": "Color and lift transitions on buttons, links, placard rows." },
+      { "name": "spring-bay", "value": "k=60, c=11 (mass-damped spring, src/scroll.js)", "purpose": "The 3D specimen's fracture and reassembly." },
+      { "name": "spring-camera", "value": "k=30, c=10", "purpose": "Camera framing and orbit in the bay." },
+      { "name": "spring-ui", "value": "k=90, c=14", "purpose": "The rail needle." },
+      { "name": "drop", "value": "1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite", "purpose": "Scroll cue tick; motion-safe only." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink-filled square action; one per action row.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" width=\"20\" height=\"20\"><path d=\"M2.5 4.5h15v11h-15z\"/><path d=\"m3 5 7 6 7-6\"/></svg>Email me</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 0.6rem; height: 3rem; padding: 0 1.25rem; background: var(--color-ink, #141414); color: var(--color-ground, #e9e7e1); border: 0; border-radius: 0; font: 650 15.5px 'Archivo Variable', Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s, color 0.2s, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: #111111; transform: translateY(-1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-ink, #141414); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "1px ink outline that inverts to ink on hover.",
+      "html": "<button class=\"ds-btn-secondary\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" width=\"20\" height=\"20\"><path d=\"M10 3v10M5.5 8.5 10 13l4.5-4.5M3.5 16.5h13\"/></svg>Download CV</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 0.6rem; height: 3rem; padding: 0 1.1rem; background: transparent; color: var(--color-ink, #141414); border: 1px solid var(--color-ink, #141414); border-radius: 0; font: 650 15.5px 'Archivo Variable', Archivo, system-ui, sans-serif; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-btn-secondary:hover { background: var(--color-ink, #141414); color: var(--color-ground, #e9e7e1); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-ink, #141414); outline-offset: 3px; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "48px square outline for profile links.",
+      "html": "<a class=\"ds-btn-icon\" href=\"#\" aria-label=\"Copy\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\" width=\"20\" height=\"20\"><path d=\"M7 7h9.5v9.5H7z\"/><path d=\"M13 7V3.5H3.5V13H7\"/></svg></a>",
+      "css": ".ds-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; color: var(--color-ink, #141414); border: 1px solid var(--color-ink, #141414); border-radius: 0; transition: background-color 0.2s, color 0.2s; } .ds-btn-icon:hover { background: var(--color-ink, #141414); color: var(--color-ground, #e9e7e1); } .ds-btn-icon:focus-visible { outline: 2px solid var(--color-ink, #141414); outline-offset: 3px; }"
+    },
+    {
+      "name": "Underline Field",
+      "kind": "input",
+      "refersTo": "input-underline",
+      "description": "Boxless field on a 2px ink underline with a label above.",
+      "html": "<label class=\"ds-field\"><span>Your email</span><input type=\"email\" placeholder=\"you@lab.org\"></label>",
+      "css": ".ds-field { display: block; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; color: var(--color-ink, #141414); } .ds-field span { font-size: 14px; font-weight: 600; } .ds-field input { display: block; width: 100%; border: 0; border-bottom: 2px solid var(--color-ink, #141414); border-radius: 0; background: transparent; padding: 12px 0; font: 400 17px inherit; color: inherit; } .ds-field input::placeholder { color: rgb(20 20 20 / 0.6); } .ds-field input:focus { outline: none; } .ds-field input:focus-visible { background: rgb(20 20 20 / 0.06); }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "56px bar: name with target mark, ruled-underline links, compact CV button.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-name\" href=\"#\"><svg viewBox=\"0 0 32 32\" width=\"20\" height=\"20\"><circle cx=\"16\" cy=\"16\" r=\"15\" fill=\"#f2c200\" stroke=\"#141414\" stroke-width=\"2\"/><path d=\"M16 1a15 15 0 0 1 15 15H16zM16 31A15 15 0 0 1 1 16h15z\" fill=\"#141414\"/></svg>Mansurbek Satarov</a><ul><li><a href=\"#\">Research</a></li><li><a href=\"#\">Log</a></li><li><a href=\"#\">Rigs</a></li></ul><a class=\"ds-nav-cv\" href=\"#\">CV</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.5rem; height: 3.5rem; padding: 0 2rem; background: rgb(233 231 225 / 0.95); border-bottom: 1px solid rgb(20 20 20 / 0.15); font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; color: var(--color-ink, #141414); } .ds-nav a { color: inherit; } .ds-nav-name { display: flex; align-items: center; gap: 0.625rem; font-weight: 800; letter-spacing: -0.025em; font-stretch: 112%; text-decoration: none; } .ds-nav ul { display: flex; gap: 1.75rem; margin: 0 0 0 auto; padding: 0; list-style: none; font-size: 15px; font-weight: 500; } .ds-nav ul a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: rgb(20 20 20 / 0.35); transition: text-decoration-color 0.2s; } .ds-nav ul a:hover { text-decoration-color: currentColor; } .ds-nav-cv { display: inline-flex; align-items: center; height: 2.25rem; padding: 0 0.875rem; border: 1px solid currentColor; font-size: 14px; font-weight: 600; text-decoration: none; transition: background-color 0.2s, color 0.2s; } .ds-nav-cv:hover { background: var(--color-ink, #141414); color: var(--color-ground, #e9e7e1); } .ds-nav a:focus-visible { outline: 2px solid var(--color-ink, #141414); outline-offset: 3px; }"
+    },
+    {
+      "name": "Log Row",
+      "kind": "custom",
+      "description": "Ruled list row: tabular date with state marker, title and org, note.",
+      "html": "<ol class=\"ds-log\"><li><p class=\"ds-when\"><span class=\"ds-mark is-live\"></span>Aug 2025 – Present</p><div><h3>Ph.D. Research Assistant</h3><p class=\"ds-sub\">University of Cincinnati</p></div><p class=\"ds-note\">Trustworthy AI research.</p></li><li><p class=\"ds-when\"><span class=\"ds-mark\"></span>2023 – 2025</p><div><h3>Software Engineer</h3><p class=\"ds-sub\">Startup</p></div><p class=\"ds-note\">Shipped ML systems.</p></li></ol>",
+      "css": ".ds-log { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #141414; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; color: #141414; } .ds-log li { display: grid; grid-template-columns: 176px 1fr 1.15fr; gap: 0.5rem 2.5rem; padding: 1.75rem 0; border-top: 1px solid #141414; } .ds-when { display: flex; align-items: center; gap: 0.625rem; margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-mark { width: 10px; height: 10px; border: 1px dashed #141414; } .ds-mark.is-live { border-style: solid; background: #f2c200; } .ds-log h3 { margin: 0; font-size: 19px; font-weight: 700; } .ds-sub { margin: 0.25rem 0 0; font-size: 15px; color: #4a4a47; } .ds-note { margin: 0; font-size: 15.5px; line-height: 1.625; }"
+    },
+    {
+      "name": "Placard",
+      "kind": "custom",
+      "description": "Rig placard: summary row that fills Test Yellow when opened to its run sheet.",
+      "html": "<details class=\"ds-placard\" open><summary><h3>Rustainer</h3><p>Container runtime in Rust.</p><span class=\"ds-year\">2025</span><span class=\"ds-toggle\">+</span></summary><div class=\"ds-sheet\">Stack: Rust / Linux namespaces</div></details>",
+      "css": ".ds-placard { border-top: 1px solid #141414; border-bottom: 1px solid #141414; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; color: #141414; } .ds-placard summary { display: grid; grid-template-columns: 1.1fr 1.4fr 88px auto; align-items: center; gap: 0.25rem 1.5rem; padding: 1.5rem 0.25rem; list-style: none; cursor: pointer; transition: background-color 0.2s; } .ds-placard summary::-webkit-details-marker { display: none; } .ds-placard summary:hover { background: #e9e7e1; } .ds-placard[open] summary { background: #f2c200; } .ds-placard summary:focus-visible { outline: 2px solid #141414; outline-offset: 3px; } .ds-placard h3 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.025em; font-stretch: 115%; } .ds-placard p { margin: 0; font-size: 15.5px; color: #4a4a47; } .ds-placard[open] p { color: #141414; } .ds-year { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-toggle { display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border: 1px solid #141414; } .ds-sheet { padding: 1.75rem 0.25rem 2.5rem; border-top: 1px solid rgb(20 20 20 / 0.2); font-size: 14px; background: #e0ddd5; }"
+    },
+    {
+      "name": "Camera Window",
+      "kind": "custom",
+      "description": "Framed view onto the 3D bay: corner brackets and an OSD caption.",
+      "html": "<div class=\"ds-window\"><span class=\"tl\"></span><span class=\"tr\"></span><span class=\"bl\"></span><span class=\"br\"></span><p>Specimen under adversarial load</p></div>",
+      "css": ".ds-window { position: relative; height: 220px; background: #e9e7e1; border-top: 1px solid #141414; border-bottom: 1px solid #141414; font-family: 'Archivo Variable', Archivo, system-ui, sans-serif; color: #141414; } .ds-window span { position: absolute; width: 20px; height: 20px; border: 0 solid #141414; } .ds-window .tl { top: 16px; left: 16px; border-top-width: 1px; border-left-width: 1px; } .ds-window .tr { top: 16px; right: 16px; border-top-width: 1px; border-right-width: 1px; } .ds-window .bl { bottom: 16px; left: 16px; border-bottom-width: 1px; border-left-width: 1px; } .ds-window .br { bottom: 16px; right: 16px; border-bottom-width: 1px; border-right-width: 1px; } .ds-window p { position: absolute; top: 20px; left: 20px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Calibration Stripe",
+      "kind": "custom",
+      "description": "Black/Calibration White 24px stripe; marks measurement only.",
+      "html": "<div class=\"ds-checker\"></div>",
+      "css": ".ds-checker { height: 24px; background: repeating-linear-gradient(90deg, #141414 0 24px, #f5f3ee 24px 48px); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Crash-Test Bay",
+    "overview": "The site is a test hall in daylight and the log kept beside it. A pale painted-concrete ground carries black ink, one committed test-yellow, and a single red reserved for the moment of impact. Everything reads as instrumentation: camera-frame corner marks, an on-screen display counting T+ milliseconds, a ruler running down the page, calibration stripes and quadrant targets. A live 3D bay sits behind the page and is seen only through deliberate windows; the reading columns stay opaque.\n\nDensity is that of a run sheet: rows divided by one-pixel ink rules, generous section air, no cards, no rounded corners, no tinted panels. Headings are expanded, heavy placards; body text is normal-width Archivo set for reading. Motion follows one law, a damped spring with mass, on a single axis.\n\nThe world explicitly refuses the category default of a dark space with glowing particles and cards, and its opposite, the white academic template.",
+    "keyCharacteristics": [
+      "Daylight concrete ground, black ink, test-yellow as the one signal field, red only for impact.",
+      "Expanded heavy placard headings over normal-width body; tabular numerals on every date and timestamp.",
+      "Square corners everywhere; structure from one-pixel ink rules, never from cards or shadows.",
+      "Instrument marks (corner brackets, OSD readouts, T+ ruler, calibration stripe, quadrant target) carry data and state only.",
+      "One persistent 3D bay behind the page, revealed through framed windows.",
+      "Spring-damped, single-axis motion; reduced motion snaps to final state."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Test Yellow is the only chromatic field. It appears as a solid fill marking a field or a state (current, open, selected), never as decoration, tint, or gradient.", "section": "colors" },
+      { "name": "The Impact Only Rule", "body": "Impact Red marks the moment of fracture and nothing else. It is not an error color, a link color, or an accent.", "section": "colors" },
+      { "name": "The Placard Rule", "body": "Expanded width (115 to 125%) with weight 800+ and tight tracking is reserved for headings and placard names. Body copy is never stretched.", "section": "typography" },
+      { "name": "The Tabular Clock Rule", "body": "Every date, year, timestamp, and T+ value is set with tabular numerals.", "section": "typography" },
+      { "name": "The OSD Rule", "body": "Uppercase tracked 12px type belongs to the camera's on-screen display: readouts and captions inside a framed bay window. It never sits above a heading as a label.", "section": "typography" },
+      { "name": "The Flat Page Rule", "body": "Interface surfaces never cast shadows. If something needs to feel recessed or lifted, it is a window onto the bay or a change of ground, not a shadow.", "section": "elevation" },
+      { "name": "The Window Rule", "body": "The bay is seen only through framed windows (the hero, the right column, phone bands), each marked with corner brackets. A window may be cut into a colored field with a mask (the contact window in Test Yellow). Reading columns are always opaque.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** separate content with 1px ink rules and the two ground tones (ground, ground-2).",
+      "**Do** use Test Yellow as a solid field or a state fill: current, live, open, selected.",
+      "**Do** set every date, year, and timestamp with tabular numerals.",
+      "**Do** frame any view onto the 3D bay with corner brackets and keep the reading column opaque.",
+      "**Do** move things with the damped spring (stiffness about 60, damping about 11; snappier for UI, about 90/14) on one axis, and snap to the end state under reduced motion.",
+      "**Do** use the 1.75px square-cap 20px stroke icon family; brand marks stay filled."
+    ],
+    "donts": [
+      "**Don't** use rounded corners, cards, tinted panels, or box shadows on interface surfaces.",
+      "**Don't** use Impact Red for errors, links, emphasis, or anything but the fracture.",
+      "**Don't** fall back to a dark space with glowing particles, or to a white academic template.",
+      "**Don't** stretch body text or set paragraphs in the placard weight.",
+      "**Don't** put uppercase tracked labels above headings; that type is reserved for the camera OSD.",
+      "**Don't** use stripes or quadrant targets as decoration; they mark data and state only.",
+      "**Don't** animate with bounce or overshoot for its own sake."
+    ]
+  }
+}

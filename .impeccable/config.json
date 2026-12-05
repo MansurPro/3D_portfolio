@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/404.html"
+        ],
+        "createdAt": "2026-12-05T01:30:14.413Z",
+        "reason": "design system: #e9e7e1 is the documented concrete test-hall ground in DESIGN.md and the direction contract; the user picked the Crash-Test Bay direction card that listed this palette"
+      }
+    ]
+  }
+}

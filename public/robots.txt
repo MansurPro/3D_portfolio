@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mansurbek-satarov.netlify.app/sitemap.xml
